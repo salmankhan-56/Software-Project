@@ -1,0 +1,136 @@
+Add a new advanced module to my existing project called:
+
+Customer Feedback Intelligence Module
+
+Project title:
+AI-Driven Decision Intelligence Platform for Enterprise Strategy and Profit Optimization
+
+Goal:
+Build a complete customer feedback intelligence feature that helps business owners analyze customer feedback and make decisions about product continuation, product discontinuation, branch improvement, and new branch expansion.
+
+This module must be fully integrated into the dashboard and existing project workflow.
+
+Requirements:
+
+1. Create a new section/page called:
+- Customer Feedback Intelligence
+- Route example: /feedback-intelligence
+
+2. Add a feedback data model in the database with fields:
+- id
+- customerName
+- customerId (optional)
+- branchId
+- branchName
+- customerLocation
+- productName
+- rating (1 to 5)
+- feedbackText
+- sentiment (positive, negative, neutral)
+- suggestionType (product, branch, expansion, service)
+- dateCreated
+
+3. Add feedback input functionality:
+- form to manually enter customer feedback
+- optional bulk upload through CSV/Excel
+- validation for required fields
+- store feedback securely in database
+
+4. Add sentiment analysis logic:
+- if possible, use simple rule-based sentiment classification
+- or keyword-based sentiment analysis
+- classify feedback into positive / neutral / negative
+
+5. Add analytics logic for:
+- average product rating by branch
+- positive vs negative feedback counts
+- branch satisfaction score
+- repeated complaints by product
+- most requested products
+- customer origin location frequency
+- top outside locations sending customers to a branch
+
+6. Add business decision logic:
+
+Product continuation recommendation:
+- If average rating > 4 and positive feedback is high, mark as Continue
+- If average rating between 2.5 and 4, mark as Review
+- If average rating < 2.5 and complaints are high, mark as Discontinue
+
+Branch expansion recommendation:
+- If many customers come from a different location and demand score is high, suggest Open New Branch
+- If feedback shows strong demand from an outside location, rank that location for expansion
+
+Branch improvement recommendation:
+- If branch has high complaint volume or low satisfaction score, mark Improve Branch Operations
+
+7. Add dashboard widgets for this module:
+- Total Feedback Count
+- Average Customer Rating
+- Top Rated Product
+- Lowest Rated Product
+- Branch Satisfaction Score
+- High Demand Expansion Location
+
+8. Add charts and visualizations:
+- Product Rating by Branch (bar chart)
+- Positive vs Negative Feedback (pie chart)
+- Customer Origin Location Distribution (bar chart or map-style chart if simple)
+- Branch Satisfaction Trend (line chart)
+- Product Recommendation Table (Continue / Review / Discontinue)
+- Expansion Opportunity Ranking Table
+
+9. Add an AI Insights / Recommendations panel:
+Show recommendation cards such as:
+- “Continue Product A in Chennai branch”
+- “Discontinue Product B in Coimbatore branch due to low ratings”
+- “Open a new branch in Tambaram because many customers are coming from this area”
+- “Improve service in Branch X due to repeated complaints”
+
+10. Add filters:
+- filter by branch
+- filter by product
+- filter by date range
+- filter by sentiment
+- filter by customer location
+
+11. Add searchable feedback records table with:
+- customer location
+- branch
+- product
+- rating
+- sentiment
+- feedback text
+- recommendation result
+
+12. Add report generation for this module:
+Generate downloadable PDF or printable report including:
+- feedback summary
+- product recommendations
+- branch improvement suggestions
+- expansion location suggestions
+
+13. Add seed/demo data:
+Create realistic sample feedback entries for:
+- multiple branches
+- multiple products
+- customers from different locations
+- mixed ratings and feedback text
+- enough data to clearly show branch expansion and product continuation/discontinuation logic
+
+14. UI requirements:
+- modern enterprise dashboard style
+- responsive
+- clear cards and charts
+- recommendation cards should be visually highlighted
+- no broken routes or imports
+- integrate this module in sidebar navigation
+
+15. Ensure:
+- proper backend API routes
+- proper database schema updates
+- reusable frontend components
+- error handling and validation
+- comments in code for future improvements
+
+Build this module as a real, working feature integrated into the existing project, not as a static placeholder page.

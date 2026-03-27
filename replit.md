@@ -21,7 +21,9 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 ```text
 artifacts-monorepo/
 ├── artifacts/              # Deployable applications
-│   └── api-server/         # Express API server
+│   ├── api-server/         # Express API server (all backend routes)
+│   ├── enterprise-platform/ # React + Vite frontend (NexusAI platform)
+│   └── mockup-sandbox/     # Vite component preview server
 ├── lib/                    # Shared libraries
 │   ├── api-spec/           # OpenAPI spec + Orval codegen config
 │   ├── api-client-react/   # Generated React Query hooks
@@ -94,3 +96,33 @@ Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHea
 ### `scripts` (`@workspace/scripts`)
 
 Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.
+
+## NexusAI Enterprise Platform
+
+### Demo Credentials
+- Admin: `admin@example.com` / `Password123!`
+- Owner: `owner@example.com` / `Password123!`
+- Analyst: `analyst@example.com` / `Password123!`
+
+### Seed Data
+POST `/api/admin/seed` (requires admin JWT) — seeds enterprise, locations, shops, business_records, calendar_events, notifications.
+Reset endpoint: `/api/admin/reset`.
+
+### Frontend Pages (all implemented)
+- `/dashboard` — KPI cards + charts
+- `/live-sales` — real-time sales monitoring
+- `/predictive-analytics` — forecasting with scenarios
+- `/strategy-simulation` — run parameter simulations
+- `/market-impact` — competitor/market analysis
+- `/risk-analysis` — risk assessment with history
+- `/location-analysis` — location ranking
+- `/reports` — generate/view reports
+- `/calendar` — business calendar with CRUD
+- `/data-upload` — CSV/Excel import
+- `/search` — full search with filters
+- `/decisions` — decision history aggregator
+- `/settings` — profile + enterprise settings
+- `/admin/users` — user management (admin only)
+
+### Backend Routes
+All under `/api`: auth, users, enterprise, records, dashboard, forecast, simulation, risk, reports, calendar, locations, live-sales, search, market, notifications, decisions, upload, admin.

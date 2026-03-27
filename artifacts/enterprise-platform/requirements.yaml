@@ -1,0 +1,19 @@
+packages:
+  "recharts": "Powerful, responsive charting library for dashboard KPIs"
+  "framer-motion": "Smooth page transitions and micro-interactions"
+  "react-hook-form": "Form state management"
+  "@hookform/resolvers": "Zod integration for react-hook-form"
+  "date-fns": "Date formatting and manipulation"
+  "jspdf": "PDF generation for reports"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility function to efficiently merge Tailwind CSS classes"
+
+images:
+  - path: "artifacts/enterprise-platform/public/images/auth-bg.png"
+    description: "Abstract, modern, enterprise tech background with deep navy, subtle glowing electric blue geometric grids and soft ambient light leaks."
+    aspect_ratio: "16:9"
+
+notes:
+  - Auth token is managed via localStorage and automatically injected using a global window.fetch interceptor.
+  - Using pre-generated React Query hooks from @workspace/api-client-react.
+  - The UI runs in dark mode by default for an enterprise-grade command center aesthetic.

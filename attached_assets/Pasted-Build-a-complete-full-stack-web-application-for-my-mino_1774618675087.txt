@@ -1,0 +1,509 @@
+Build a complete full-stack web application for my minor project.
+
+PROJECT TITLE:
+AI-Driven Decision Intelligence Platform for Enterprise Strategy and Profit Optimization
+
+GOAL:
+Create a production-style web platform that helps enterprise users upload business data, analyze performance, forecast sales and profit, simulate business strategies, evaluate risks, compare locations, monitor near real-time sales, generate reports, manage calendars, and search/filter data. The system must be clean, modern, responsive, and modular.
+
+IMPORTANT:
+- Build the app fully and make it runnable without placeholder-only pages.
+- Avoid syntax errors, broken imports, missing dependencies, and inconsistent routes.
+- Include proper validation, error handling, comments, and seed/demo data.
+- Use a professional enterprise dashboard UI.
+- Make the system easy to demo with sample data even if external APIs are not connected.
+- Keep the architecture modular and scalable.
+
+TECH STACK:
+Use:
+- Frontend: React + TypeScript + Tailwind CSS
+- Backend: Node.js + Express + TypeScript
+- Database: PostgreSQL with Prisma ORM
+- Charts: Recharts
+- Authentication: JWT + bcrypt
+- Forms/validation: React Hook Form + Zod
+- State management: React Query or TanStack Query
+- Date/calendar: dayjs
+- File upload: multer
+- CSV parsing: papaparse or csv-parse
+- Excel parsing: xlsx
+- PDF export: jsPDF or pdfkit
+- Optional UI library: shadcn/ui or clean custom Tailwind components
+
+If easier in Replit, use a monorepo structure:
+- client/
+- server/
+- shared/
+Or a single full-stack setup if cleaner.
+
+CORE USER ROLES:
+1. Admin
+2. Business Owner
+3. Manager / Analyst
+
+AUTHENTICATION MODULE:
+Implement:
+- Secure registration
+- Login / logout
+- Password hashing
+- JWT auth
+- Role-based route protection
+- Session persistence
+- Profile page
+- Basic forgot-password UI placeholder (can be local-only, no real email required unless easy)
+
+USER STORIES / MODULES TO IMPLEMENT:
+These modules must exist in the project and be functional.
+
+1. Secure User Access
+- Users can register and log in securely
+- Only authorized users can access protected modules
+
+2. Data Upload
+- Upload sales and cost data
+- Support CSV and Excel
+- Validate uploaded data
+- Store uploaded data in database
+- Show upload success/failure and parsed preview
+
+3. Sales Prediction
+- Predict future sales based on historical data
+- Use a practical forecast approach:
+  - baseline linear regression or simple trend forecasting
+  - if possible add moving average and compare methods
+- Show forecast charts
+
+4. Revenue and Profit Estimation
+- Estimate expected revenue and profit from uploaded data
+- Show summary cards and charts
+
+5. Strategy Simulation / What-If Analysis
+- Let users adjust variables like:
+  - product price
+  - marketing budget
+  - production capacity
+  - resource allocation
+  - operating cost
+- Simulate impact on:
+  - sales
+  - revenue
+  - profit
+  - growth
+- Show before/after comparison charts
+
+6. Risk Analysis
+- Evaluate risk associated with strategies
+- Use simple interpretable scoring logic if needed:
+  - low / medium / high risk
+  - based on cost volatility, low margins, demand uncertainty, extreme changes
+- Show risk score and explanation
+
+7. Dashboard Monitoring
+- Main enterprise dashboard with:
+  - KPI cards
+  - revenue
+  - cost
+  - profit
+  - demand
+  - forecast accuracy placeholder or calculated metric if model exists
+  - recent activity
+- Include filters by date range, location, shop, category
+
+8. Long-Term Sales and Profit Forecasting
+- Show 3-month / 6-month / 12-month projections
+- Support best-case / normal / worst-case scenario view
+
+9. Market / Competitor Impact Analysis
+- Add a module where user can input competitor price changes or market demand changes
+- Show estimated impact on business
+- Use simple simulation logic if no external competitor API is used
+
+10. Business Performance Charts and Graphs
+- Rich visualizations:
+  - line chart
+  - bar chart
+  - pie chart
+  - trend chart
+  - comparison chart
+
+11. Automatic Report Generation
+- Generate business performance report
+- Include:
+  - KPI summary
+  - predictions
+  - strategy simulation results
+  - risk analysis
+  - charts
+- Export as PDF
+- Optional Excel export
+
+12. Business Calendar
+- Calendar to track important events:
+  - audits
+  - payments
+  - reviews
+  - meetings
+- Add / edit / delete events
+- Show reminders visually
+
+13. Search and Filter
+- Search business data by multiple criteria
+- Filter by:
+  - date
+  - location
+  - shop
+  - product
+  - category
+  - report type
+- Fast and user-friendly
+
+14. Location Ranking Analysis
+- Analyze and rank locations based on:
+  - sales
+  - demand
+  - profit
+  - growth rate
+- Show best location to expand/open new business
+- Use ranking table + chart
+
+15. Near Real-Time Sales Monitoring
+- Monitor daily sales for each location and shop
+- Since true external real-time integration may not exist, simulate near real-time updates using:
+  - periodic refresh
+  - live-updating seeded transactions
+- Show low-performing areas with alerts
+
+16. AI Recommendation / Decision Support
+- Add an “AI Insights” panel
+- Generate recommendation text based on data and simulation outputs
+- Examples:
+  - “Increase marketing budget in Chennai by 10%”
+  - “Reduce operational cost in Store B”
+  - “Location X is best for expansion”
+- Use rule-based intelligence if no LLM API is connected
+
+17. Searchable Decision History
+- Save simulation runs and reports
+- Users can revisit previous decisions and outcomes
+
+18. Role-Based Views
+- Admin: user management, system data, uploads
+- Business Owner: strategic dashboard, simulation, reports
+- Manager/Analyst: analytics, monitoring, reports, calendar
+
+PAGES / ROUTES:
+Public:
+- /
+- /about
+- /login
+- /register
+
+Protected:
+- /dashboard
+- /data-upload
+- /predictive-analytics
+- /strategy-simulation
+- /optimization
+- /risk-analysis
+- /market-impact
+- /location-analysis
+- /live-sales
+- /reports
+- /calendar
+- /search
+- /settings
+- /profile
+- /admin/users
+- /admin/data
+
+UI REQUIREMENTS:
+- Professional enterprise design
+- Responsive layout
+- Left sidebar navigation
+- Top navbar with notifications/profile/logout
+- KPI cards
+- Filter bar
+- Export buttons
+- Modern charts
+- Good empty states
+- Loading spinners
+- Error banners
+- Consistent color system
+- Clean typography
+
+DASHBOARD FEATURES:
+- Real-time business performance overview
+- KPI monitoring
+- Strategy simulation results preview
+- AI insights
+- Scenario analysis quick card
+- Profit forecast
+- Risk alerts
+- Charts and graphs
+- Report generation shortcut
+- User / enterprise quick info
+
+DATABASE DESIGN:
+Create appropriate Prisma models. At minimum include:
+
+User
+- id
+- name
+- email
+- passwordHash
+- role
+- createdAt
+- updatedAt
+
+Enterprise
+- id
+- name
+- industryType
+- businessSize
+- ownerId
+- createdAt
+
+Location
+- id
+- enterpriseId
+- name
+- city
+- region
+
+Shop
+- id
+- locationId
+- name
+- code
+
+BusinessRecord
+- id
+- enterpriseId
+- locationId (nullable)
+- shopId (nullable)
+- date
+- sales
+- cost
+- revenue
+- profit
+- demand
+- marketingBudget
+- productionCapacity
+- resourceAllocation
+- category
+- createdAt
+
+Forecast
+- id
+- enterpriseId
+- type
+- forecastPeriod
+- predictedSales
+- predictedRevenue
+- predictedProfit
+- scenario
+- createdAt
+
+SimulationRun
+- id
+- enterpriseId
+- userId
+- basePrice
+- marketingBudget
+- productionCapacity
+- operatingCost
+- resourceAllocation
+- projectedSales
+- projectedRevenue
+- projectedProfit
+- riskLevel
+- aiRecommendation
+- createdAt
+
+RiskAssessment
+- id
+- enterpriseId
+- simulationRunId
+- score
+- level
+- explanation
+- createdAt
+
+CalendarEvent
+- id
+- enterpriseId
+- title
+- type
+- description
+- date
+- priority
+- createdBy
+- createdAt
+
+Report
+- id
+- enterpriseId
+- type
+- title
+- generatedBy
+- filePath or jsonData
+- createdAt
+
+Notification
+- id
+- userId
+- title
+- message
+- isRead
+- createdAt
+
+SEARCH / FILTER LOGIC:
+Implement robust filtering for business records and reports by:
+- date range
+- location
+- shop
+- category
+- revenue range
+- cost range
+- risk level
+
+PREDICTION LOGIC:
+Implement a reasonable baseline model in backend:
+- Use historical data sorted by date
+- Create a trend forecast
+- Compute future sales
+- Derive revenue/profit
+- If possible include evaluation metric like MAE or MAPE using train/test split on sample data
+- Display accuracy in dashboard
+
+SIMULATION LOGIC:
+For strategy simulation:
+- User changes price, cost, marketing budget, production, resource allocation
+- Apply deterministic business rules + optional regression estimate
+- Recalculate:
+  - projected demand
+  - projected revenue
+  - projected profit
+  - risk level
+- Show comparison with current baseline
+
+RISK ANALYSIS LOGIC:
+Example rule system:
+- High risk if margin too low or cost too high or demand drops sharply
+- Medium if moderate uncertainty
+- Low if healthy margins and stable growth
+Return:
+- numeric score
+- label
+- explanation
+
+LOCATION RANKING LOGIC:
+Rank locations by weighted score:
+- sales weight
+- profit weight
+- growth weight
+- demand weight
+Display ranked list and “best expansion recommendation”
+
+LIVE SALES LOGIC:
+Simulate near real-time updates:
+- Seed transaction-style data
+- Refresh cards/charts every few seconds
+- Update shop/location performance dashboard
+- Highlight underperforming shops
+
+REPORT GENERATION:
+Allow generation of:
+- performance report
+- simulation report
+- risk report
+- location ranking report
+Exports:
+- PDF
+- CSV if easy
+
+ADMIN FEATURES:
+- Manage users
+- View uploaded datasets
+- Seed / reset demo data
+- View logs or recent activity
+- Manage enterprises/locations/shops
+
+SEED DATA:
+Very important:
+Create meaningful demo seed data for:
+- 1 admin
+- 1 business owner
+- 1 analyst
+- 1 enterprise
+- 4 locations
+- multiple shops
+- at least 6–12 months of business records
+- market impact examples
+- calendar events
+- reports and notifications
+
+SAMPLE LOGIN CREDENTIALS:
+Please create demo credentials and show them clearly on the login page or README:
+- admin@example.com / Password123!
+- owner@example.com / Password123!
+- analyst@example.com / Password123!
+
+API ENDPOINTS:
+Create REST endpoints or modular route handlers for:
+- auth
+- users
+- enterprise
+- records
+- upload
+- forecast
+- simulation
+- risk
+- dashboard
+- reports
+- calendar
+- locations
+- live-sales
+- search
+
+VALIDATION:
+- Validate all forms with proper messages
+- Prevent invalid uploads
+- Handle empty states
+- Sanitize input
+- Protect admin routes
+
+ERROR HANDLING:
+- Show user-friendly frontend errors
+- Log server errors
+- Avoid crashes on bad input
+
+README:
+Generate a complete README with:
+- project overview
+- features
+- tech stack
+- setup steps
+- env variables
+- run commands
+- demo users
+- module explanation
+
+ENV VARIABLES:
+Include .env.example with placeholders for:
+- DATABASE_URL
+- JWT_SECRET
+- PORT
+
+FINAL EXPECTATION:
+Build a polished, working, demo-ready web platform with all major modules implemented. If some modules use simplified logic rather than advanced AI, that is acceptable, but the UI and workflow must fully represent an AI-driven decision intelligence platform.
+
+Also generate:
+1. folder structure
+2. Prisma schema
+3. seed script
+4. sample API routes
+5. reusable UI components
+6. comments where logic can be extended later
+
+Ensure the final app is clean, coherent, and ready for minor project demonstration.

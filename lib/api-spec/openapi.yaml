@@ -1,22 +1,55 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
-  version: 0.1.0
-  description: API specification
+  version: 1.0.0
+  description: AI-Driven Decision Intelligence Platform API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication operations
+  - name: users
+    description: User management
+  - name: enterprise
+    description: Enterprise management
+  - name: records
+    description: Business records
+  - name: upload
+    description: File upload
+  - name: forecast
+    description: Sales forecasting
+  - name: simulation
+    description: Strategy simulation
+  - name: risk
+    description: Risk analysis
+  - name: dashboard
+    description: Dashboard KPIs
+  - name: reports
+    description: Report generation
+  - name: calendar
+    description: Calendar events
+  - name: locations
+    description: Location analysis
+  - name: live-sales
+    description: Live sales monitoring
+  - name: search
+    description: Search and filter
+  - name: market
+    description: Market impact analysis
+  - name: notifications
+    description: Notifications
+  - name: decisions
+    description: Decision history
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +57,1776 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/register:
+    post:
+      operationId: register
+      tags: [auth]
+      summary: Register new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+      responses:
+        "201":
+          description: User registered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Email already exists
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current user
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout user
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /users:
+    get:
+      operationId: listUsers
+      tags: [users]
+      summary: List all users (admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Users list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/User"
+
+  /users/{id}:
+    get:
+      operationId: getUser
+      tags: [users]
+      summary: Get user by ID
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: User found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    put:
+      operationId: updateUser
+      tags: [users]
+      summary: Update user
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateUserRequest"
+      responses:
+        "200":
+          description: User updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    delete:
+      operationId: deleteUser
+      tags: [users]
+      summary: Delete user (admin only)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: User deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /enterprise:
+    get:
+      operationId: getEnterprise
+      tags: [enterprise]
+      summary: Get enterprise info
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Enterprise info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Enterprise"
+    put:
+      operationId: updateEnterprise
+      tags: [enterprise]
+      summary: Update enterprise
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateEnterpriseRequest"
+      responses:
+        "200":
+          description: Enterprise updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Enterprise"
+
+  /enterprise/locations:
+    get:
+      operationId: listLocations
+      tags: [enterprise]
+      summary: List all locations
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Locations list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Location"
+    post:
+      operationId: createLocation
+      tags: [enterprise]
+      summary: Create location
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLocationRequest"
+      responses:
+        "201":
+          description: Location created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Location"
+
+  /enterprise/shops:
+    get:
+      operationId: listShops
+      tags: [enterprise]
+      summary: List all shops
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: locationId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Shops list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Shop"
+    post:
+      operationId: createShop
+      tags: [enterprise]
+      summary: Create shop
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateShopRequest"
+      responses:
+        "201":
+          description: Shop created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Shop"
+
+  /records:
+    get:
+      operationId: listRecords
+      tags: [records]
+      summary: List business records with filters
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: startDate
+          in: query
+          schema:
+            type: string
+        - name: endDate
+          in: query
+          schema:
+            type: string
+        - name: locationId
+          in: query
+          schema:
+            type: integer
+        - name: shopId
+          in: query
+          schema:
+            type: integer
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: pageSize
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: Records list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecordListResponse"
+    post:
+      operationId: createRecord
+      tags: [records]
+      summary: Create business record
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateRecordRequest"
+      responses:
+        "201":
+          description: Record created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BusinessRecord"
+
+  /upload:
+    post:
+      operationId: uploadData
+      tags: [upload]
+      summary: Upload CSV or Excel file
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                type:
+                  type: string
+                  enum: [sales, costs, combined]
+      responses:
+        "200":
+          description: Upload successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadResponse"
+        "400":
+          description: Invalid file
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /upload/history:
+    get:
+      operationId: getUploadHistory
+      tags: [upload]
+      summary: Get upload history
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Upload history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UploadRecord"
+
+  /dashboard:
+    get:
+      operationId: getDashboard
+      tags: [dashboard]
+      summary: Get dashboard KPIs and summary
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: startDate
+          in: query
+          schema:
+            type: string
+        - name: endDate
+          in: query
+          schema:
+            type: string
+        - name: locationId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Dashboard data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardResponse"
+
+  /forecast:
+    get:
+      operationId: getForecast
+      tags: [forecast]
+      summary: Get sales and profit forecast
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: period
+          in: query
+          schema:
+            type: string
+            enum: [3m, 6m, 12m]
+            default: 6m
+        - name: scenario
+          in: query
+          schema:
+            type: string
+            enum: [best, normal, worst]
+            default: normal
+        - name: locationId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Forecast data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ForecastResponse"
+
+  /simulation/run:
+    post:
+      operationId: runSimulation
+      tags: [simulation]
+      summary: Run strategy simulation
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SimulationRequest"
+      responses:
+        "200":
+          description: Simulation results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SimulationResult"
+
+  /simulation/history:
+    get:
+      operationId: getSimulationHistory
+      tags: [simulation]
+      summary: Get simulation run history
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Simulation history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SimulationRun"
+
+  /risk/assess:
+    post:
+      operationId: assessRisk
+      tags: [risk]
+      summary: Assess risk for a simulation or strategy
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RiskAssessRequest"
+      responses:
+        "200":
+          description: Risk assessment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RiskAssessmentResult"
+
+  /risk/history:
+    get:
+      operationId: getRiskHistory
+      tags: [risk]
+      summary: Get risk assessment history
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Risk history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RiskAssessment"
+
+  /reports:
+    get:
+      operationId: listReports
+      tags: [reports]
+      summary: List reports
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Reports list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Report"
+    post:
+      operationId: generateReport
+      tags: [reports]
+      summary: Generate a new report
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenerateReportRequest"
+      responses:
+        "201":
+          description: Report generated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Report"
+
+  /calendar/events:
+    get:
+      operationId: listCalendarEvents
+      tags: [calendar]
+      summary: List calendar events
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: startDate
+          in: query
+          schema:
+            type: string
+        - name: endDate
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Events list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CalendarEvent"
+    post:
+      operationId: createCalendarEvent
+      tags: [calendar]
+      summary: Create calendar event
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCalendarEventRequest"
+      responses:
+        "201":
+          description: Event created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CalendarEvent"
+
+  /calendar/events/{id}:
+    put:
+      operationId: updateCalendarEvent
+      tags: [calendar]
+      summary: Update calendar event
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCalendarEventRequest"
+      responses:
+        "200":
+          description: Event updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CalendarEvent"
+    delete:
+      operationId: deleteCalendarEvent
+      tags: [calendar]
+      summary: Delete calendar event
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Event deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /locations/ranking:
+    get:
+      operationId: getLocationRanking
+      tags: [locations]
+      summary: Get location performance ranking
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: startDate
+          in: query
+          schema:
+            type: string
+        - name: endDate
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Location rankings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LocationRankingResponse"
+
+  /live-sales:
+    get:
+      operationId: getLiveSales
+      tags: [live-sales]
+      summary: Get near real-time sales data
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: locationId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Live sales data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LiveSalesResponse"
+
+  /search:
+    get:
+      operationId: searchData
+      tags: [search]
+      summary: Search business data
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: q
+          in: query
+          schema:
+            type: string
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [records, reports, simulations, all]
+            default: all
+        - name: startDate
+          in: query
+          schema:
+            type: string
+        - name: endDate
+          in: query
+          schema:
+            type: string
+        - name: locationId
+          in: query
+          schema:
+            type: integer
+        - name: shopId
+          in: query
+          schema:
+            type: integer
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: riskLevel
+          in: query
+          schema:
+            type: string
+            enum: [low, medium, high]
+      responses:
+        "200":
+          description: Search results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchResponse"
+
+  /market/impact:
+    post:
+      operationId: analyzeMarketImpact
+      tags: [market]
+      summary: Analyze competitor/market impact
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MarketImpactRequest"
+      responses:
+        "200":
+          description: Market impact analysis
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MarketImpactResult"
+
+  /market/history:
+    get:
+      operationId: getMarketImpactHistory
+      tags: [market]
+      summary: Get market impact analysis history
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Market impact history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MarketImpactRun"
+
+  /notifications:
+    get:
+      operationId: listNotifications
+      tags: [notifications]
+      summary: List user notifications
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Notifications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Notification"
+
+  /notifications/{id}/read:
+    put:
+      operationId: markNotificationRead
+      tags: [notifications]
+      summary: Mark notification as read
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Notification marked as read
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /decisions:
+    get:
+      operationId: listDecisions
+      tags: [decisions]
+      summary: List decision history
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Decision history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DecisionRecord"
+
+  /admin/seed:
+    post:
+      operationId: seedData
+      tags: [users]
+      summary: Seed demo data (admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Data seeded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /admin/reset:
+    post:
+      operationId: resetData
+      tags: [users]
+      summary: Reset all data (admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Data reset
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
   schemas:
     HealthStatus:
       type: object
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required: [error]
+
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+      required: [message]
+
+    RegisterRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+        role:
+          type: string
+          enum: [admin, owner, analyst]
+      required: [name, email, password]
+
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+      required: [email, password]
+
+    AuthResponse:
+      type: object
+      properties:
+        token:
+          type: string
+        user:
+          $ref: "#/components/schemas/User"
+      required: [token, user]
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum: [admin, owner, analyst]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, name, email, role, createdAt, updatedAt]
+
+    UpdateUserRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum: [admin, owner, analyst]
+
+    Enterprise:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        industryType:
+          type: string
+        businessSize:
+          type: string
+        ownerId:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, name, industryType, businessSize, ownerId, createdAt]
+
+    UpdateEnterpriseRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        industryType:
+          type: string
+        businessSize:
+          type: string
+
+    Location:
+      type: object
+      properties:
+        id:
+          type: integer
+        enterpriseId:
+          type: integer
+        name:
+          type: string
+        city:
+          type: string
+        region:
+          type: string
+      required: [id, enterpriseId, name, city, region]
+
+    CreateLocationRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        city:
+          type: string
+        region:
+          type: string
+      required: [name, city, region]
+
+    Shop:
+      type: object
+      properties:
+        id:
+          type: integer
+        locationId:
+          type: integer
+        name:
+          type: string
+        code:
+          type: string
+        locationName:
+          type: string
+      required: [id, locationId, name, code]
+
+    CreateShopRequest:
+      type: object
+      properties:
+        locationId:
+          type: integer
+        name:
+          type: string
+        code:
+          type: string
+      required: [locationId, name, code]
+
+    BusinessRecord:
+      type: object
+      properties:
+        id:
+          type: integer
+        enterpriseId:
+          type: integer
+        locationId:
+          type: integer
+          nullable: true
+        shopId:
+          type: integer
+          nullable: true
+        date:
+          type: string
+        sales:
+          type: number
+        cost:
+          type: number
+        revenue:
+          type: number
+        profit:
+          type: number
+        demand:
+          type: number
+        marketingBudget:
+          type: number
+        productionCapacity:
+          type: number
+        resourceAllocation:
+          type: number
+        category:
+          type: string
+        locationName:
+          type: string
+          nullable: true
+        shopName:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, enterpriseId, date, sales, cost, revenue, profit, demand, marketingBudget, productionCapacity, resourceAllocation, category, createdAt]
+
+    CreateRecordRequest:
+      type: object
+      properties:
+        locationId:
+          type: integer
+        shopId:
+          type: integer
+        date:
+          type: string
+        sales:
+          type: number
+        cost:
+          type: number
+        revenue:
+          type: number
+        profit:
+          type: number
+        demand:
+          type: number
+        marketingBudget:
+          type: number
+        productionCapacity:
+          type: number
+        resourceAllocation:
+          type: number
+        category:
+          type: string
+      required: [date, sales, cost, revenue, profit, demand, category]
+
+    RecordListResponse:
+      type: object
+      properties:
+        records:
+          type: array
+          items:
+            $ref: "#/components/schemas/BusinessRecord"
+        total:
+          type: integer
+        page:
+          type: integer
+        pageSize:
+          type: integer
+        totalPages:
+          type: integer
+      required: [records, total, page, pageSize, totalPages]
+
+    UploadResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        recordsInserted:
+          type: integer
+        preview:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        errors:
+          type: array
+          items:
+            type: string
+      required: [message, recordsInserted]
+
+    UploadRecord:
+      type: object
+      properties:
+        id:
+          type: integer
+        filename:
+          type: string
+        uploadType:
+          type: string
+        recordsInserted:
+          type: integer
+        status:
+          type: string
+        uploadedAt:
+          type: string
+          format: date-time
+      required: [id, filename, uploadType, recordsInserted, status, uploadedAt]
+
+    DashboardKPI:
+      type: object
+      properties:
+        totalRevenue:
+          type: number
+        totalSales:
+          type: number
+        totalProfit:
+          type: number
+        totalCost:
+          type: number
+        avgDemand:
+          type: number
+        revenueChange:
+          type: number
+        salesChange:
+          type: number
+        profitChange:
+          type: number
+        costChange:
+          type: number
+        forecastAccuracy:
+          type: number
+      required: [totalRevenue, totalSales, totalProfit, totalCost, avgDemand, revenueChange, salesChange, profitChange, costChange, forecastAccuracy]
+
+    ChartDataPoint:
+      type: object
+      properties:
+        date:
+          type: string
+        sales:
+          type: number
+        revenue:
+          type: number
+        profit:
+          type: number
+        cost:
+          type: number
+        demand:
+          type: number
+      required: [date, sales, revenue, profit, cost, demand]
+
+    DashboardResponse:
+      type: object
+      properties:
+        kpi:
+          $ref: "#/components/schemas/DashboardKPI"
+        chartData:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChartDataPoint"
+        recentActivity:
+          type: array
+          items:
+            $ref: "#/components/schemas/ActivityItem"
+        aiInsights:
+          type: array
+          items:
+            type: string
+        riskAlerts:
+          type: array
+          items:
+            $ref: "#/components/schemas/RiskAlert"
+      required: [kpi, chartData, recentActivity, aiInsights, riskAlerts]
+
+    ActivityItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+        description:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        user:
+          type: string
+      required: [id, type, description, timestamp, user]
+
+    RiskAlert:
+      type: object
+      properties:
+        id:
+          type: integer
+        level:
+          type: string
+          enum: [low, medium, high]
+        message:
+          type: string
+        location:
+          type: string
+      required: [id, level, message, location]
+
+    ForecastPoint:
+      type: object
+      properties:
+        date:
+          type: string
+        predictedSales:
+          type: number
+        predictedRevenue:
+          type: number
+        predictedProfit:
+          type: number
+        lowerBound:
+          type: number
+        upperBound:
+          type: number
+      required: [date, predictedSales, predictedRevenue, predictedProfit, lowerBound, upperBound]
+
+    ForecastResponse:
+      type: object
+      properties:
+        period:
+          type: string
+        scenario:
+          type: string
+        historical:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChartDataPoint"
+        forecast:
+          type: array
+          items:
+            $ref: "#/components/schemas/ForecastPoint"
+        metrics:
+          type: object
+          properties:
+            mape:
+              type: number
+            mae:
+              type: number
+            trend:
+              type: string
+          required: [mape, mae, trend]
+      required: [period, scenario, historical, forecast, metrics]
+
+    SimulationRequest:
+      type: object
+      properties:
+        basePrice:
+          type: number
+        marketingBudget:
+          type: number
+        productionCapacity:
+          type: number
+        operatingCost:
+          type: number
+        resourceAllocation:
+          type: number
+        locationId:
+          type: integer
+      required: [basePrice, marketingBudget, productionCapacity, operatingCost, resourceAllocation]
+
+    SimulationResult:
+      type: object
+      properties:
+        id:
+          type: integer
+        inputs:
+          $ref: "#/components/schemas/SimulationRequest"
+        baseline:
+          type: object
+          properties:
+            sales:
+              type: number
+            revenue:
+              type: number
+            profit:
+              type: number
+          required: [sales, revenue, profit]
+        projected:
+          type: object
+          properties:
+            sales:
+              type: number
+            revenue:
+              type: number
+            profit:
+              type: number
+            growth:
+              type: number
+          required: [sales, revenue, profit, growth]
+        riskLevel:
+          type: string
+          enum: [low, medium, high]
+        aiRecommendation:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, inputs, baseline, projected, riskLevel, aiRecommendation, createdAt]
+
+    SimulationRun:
+      type: object
+      properties:
+        id:
+          type: integer
+        basePrice:
+          type: number
+        marketingBudget:
+          type: number
+        productionCapacity:
+          type: number
+        operatingCost:
+          type: number
+        resourceAllocation:
+          type: number
+        projectedSales:
+          type: number
+        projectedRevenue:
+          type: number
+        projectedProfit:
+          type: number
+        riskLevel:
+          type: string
+          enum: [low, medium, high]
+        aiRecommendation:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, basePrice, marketingBudget, productionCapacity, operatingCost, resourceAllocation, projectedSales, projectedRevenue, projectedProfit, riskLevel, aiRecommendation, createdAt]
+
+    RiskAssessRequest:
+      type: object
+      properties:
+        simulationRunId:
+          type: integer
+        margin:
+          type: number
+        costVolatility:
+          type: number
+        demandChange:
+          type: number
+        revenueChange:
+          type: number
+      required: [margin, costVolatility, demandChange, revenueChange]
+
+    RiskAssessmentResult:
+      type: object
+      properties:
+        score:
+          type: number
+        level:
+          type: string
+          enum: [low, medium, high]
+        explanation:
+          type: string
+        factors:
+          type: array
+          items:
+            type: object
+            properties:
+              factor:
+                type: string
+              contribution:
+                type: number
+              description:
+                type: string
+            required: [factor, contribution, description]
+      required: [score, level, explanation, factors]
+
+    RiskAssessment:
+      type: object
+      properties:
+        id:
+          type: integer
+        enterpriseId:
+          type: integer
+        simulationRunId:
+          type: integer
+          nullable: true
+        score:
+          type: number
+        level:
+          type: string
+          enum: [low, medium, high]
+        explanation:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, enterpriseId, score, level, explanation, createdAt]
+
+    Report:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+          enum: [performance, simulation, risk, location]
+        title:
+          type: string
+        generatedBy:
+          type: integer
+        generatedByName:
+          type: string
+        jsonData:
+          type: object
+          nullable: true
+          additionalProperties: true
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, type, title, generatedBy, generatedByName, createdAt]
+
+    GenerateReportRequest:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: [performance, simulation, risk, location]
+        title:
+          type: string
+        startDate:
+          type: string
+        endDate:
+          type: string
+        locationId:
+          type: integer
+      required: [type, title]
+
+    CalendarEvent:
+      type: object
+      properties:
+        id:
+          type: integer
+        enterpriseId:
+          type: integer
+        title:
+          type: string
+        type:
+          type: string
+          enum: [audit, payment, review, meeting, other]
+        description:
+          type: string
+          nullable: true
+        date:
+          type: string
+        priority:
+          type: string
+          enum: [low, medium, high]
+        createdBy:
+          type: integer
+        createdByName:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, enterpriseId, title, type, date, priority, createdBy, createdAt]
+
+    CreateCalendarEventRequest:
+      type: object
+      properties:
+        title:
+          type: string
+        type:
+          type: string
+          enum: [audit, payment, review, meeting, other]
+        description:
+          type: string
+        date:
+          type: string
+        priority:
+          type: string
+          enum: [low, medium, high]
+      required: [title, type, date, priority]
+
+    LocationRanking:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        city:
+          type: string
+        region:
+          type: string
+        totalSales:
+          type: number
+        totalProfit:
+          type: number
+        totalRevenue:
+          type: number
+        avgDemand:
+          type: number
+        growthRate:
+          type: number
+        score:
+          type: number
+        rank:
+          type: integer
+        recommendation:
+          type: string
+      required: [id, name, city, region, totalSales, totalProfit, totalRevenue, avgDemand, growthRate, score, rank, recommendation]
+
+    LocationRankingResponse:
+      type: object
+      properties:
+        rankings:
+          type: array
+          items:
+            $ref: "#/components/schemas/LocationRanking"
+        bestExpansionLocation:
+          $ref: "#/components/schemas/LocationRanking"
+        analysisNotes:
+          type: string
+      required: [rankings, analysisNotes]
+
+    ShopSales:
+      type: object
+      properties:
+        shopId:
+          type: integer
+        shopName:
+          type: string
+        shopCode:
+          type: string
+        locationName:
+          type: string
+        todaySales:
+          type: number
+        todayRevenue:
+          type: number
+        todayProfit:
+          type: number
+        status:
+          type: string
+          enum: [excellent, good, warning, critical]
+        changePercent:
+          type: number
+      required: [shopId, shopName, shopCode, locationName, todaySales, todayRevenue, todayProfit, status, changePercent]
+
+    LiveSalesResponse:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        totalTodaySales:
+          type: number
+        totalTodayRevenue:
+          type: number
+        shops:
+          type: array
+          items:
+            $ref: "#/components/schemas/ShopSales"
+        hourlyData:
+          type: array
+          items:
+            type: object
+            properties:
+              hour:
+                type: integer
+              sales:
+                type: number
+            required: [hour, sales]
+        alerts:
+          type: array
+          items:
+            type: string
+      required: [timestamp, totalTodaySales, totalTodayRevenue, shops, hourlyData, alerts]
+
+    SearchResponse:
+      type: object
+      properties:
+        records:
+          type: array
+          items:
+            $ref: "#/components/schemas/BusinessRecord"
+        reports:
+          type: array
+          items:
+            $ref: "#/components/schemas/Report"
+        simulations:
+          type: array
+          items:
+            $ref: "#/components/schemas/SimulationRun"
+        total:
+          type: integer
+      required: [records, reports, simulations, total]
+
+    MarketImpactRequest:
+      type: object
+      properties:
+        competitorPriceChange:
+          type: number
+          description: Percentage change in competitor price (e.g. -10 means competitor reduced price by 10%)
+        marketDemandChange:
+          type: number
+          description: Percentage change in overall market demand
+        ourPriceResponse:
+          type: number
+          description: Our price response percentage change
+        locationId:
+          type: integer
+      required: [competitorPriceChange, marketDemandChange]
+
+    MarketImpactResult:
+      type: object
+      properties:
+        id:
+          type: integer
+        inputs:
+          $ref: "#/components/schemas/MarketImpactRequest"
+        estimatedSalesImpact:
+          type: number
+          description: Percentage change in our sales
+        estimatedRevenueImpact:
+          type: number
+        estimatedProfitImpact:
+          type: number
+        estimatedMarketShareChange:
+          type: number
+        recommendations:
+          type: array
+          items:
+            type: string
+        riskLevel:
+          type: string
+          enum: [low, medium, high]
+        analysis:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, inputs, estimatedSalesImpact, estimatedRevenueImpact, estimatedProfitImpact, estimatedMarketShareChange, recommendations, riskLevel, analysis, createdAt]
+
+    MarketImpactRun:
+      type: object
+      properties:
+        id:
+          type: integer
+        competitorPriceChange:
+          type: number
+        marketDemandChange:
+          type: number
+        estimatedSalesImpact:
+          type: number
+        riskLevel:
+          type: string
+          enum: [low, medium, high]
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, competitorPriceChange, marketDemandChange, estimatedSalesImpact, riskLevel, createdAt]
+
+    Notification:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        title:
+          type: string
+        message:
+          type: string
+        isRead:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, userId, title, message, isRead, createdAt]
+
+    DecisionRecord:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+          enum: [simulation, risk, market, report]
+        title:
+          type: string
+        summary:
+          type: string
+        outcome:
+          type: string
+        riskLevel:
+          type: string
+          enum: [low, medium, high]
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, type, title, summary, outcome, createdAt]
